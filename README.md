@@ -1,5 +1,8 @@
 # langchain-relevan
 
+[![PyPI](https://img.shields.io/pypi/v/langchain-relevan)](https://pypi.org/project/langchain-relevan/)
+[![License](https://img.shields.io/pypi/l/langchain-relevan)](LICENSE)
+
 A LangChain retriever for [Relevan](https://relevan.dev) search, with Relevan's feedback loop built in.
 
 Relevan is managed search that learns from what happens after a search. This package lets a LangChain app or agent search a Relevan index, and then report back which results were useful, so that signal reaches Relevan without any extra plumbing.
@@ -11,6 +14,8 @@ Relevan is managed search that learns from what happens after a search. This pac
 ```bash
 pip install -U langchain-relevan
 ```
+
+Package page: [pypi.org/project/langchain-relevan](https://pypi.org/project/langchain-relevan/)
 
 ## Setup
 

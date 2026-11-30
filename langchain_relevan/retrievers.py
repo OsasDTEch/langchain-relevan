@@ -10,7 +10,7 @@ in its metadata, which is what Relevan's feedback endpoint needs.
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any, Mapping, Optional, Sequence, Union
 
 from langchain_core.callbacks import (
     AsyncCallbackManagerForRetrieverRun,
@@ -19,6 +19,9 @@ from langchain_core.callbacks import (
 from langchain_core.documents import Document
 from langchain_core.retrievers import BaseRetriever
 from pydantic import ConfigDict, Field, PrivateAttr, SecretStr, field_validator
+
+from langchain_relevan import feedback as fb
+from langchain_relevan.feedback import Source
 
 INTEGRATION = "langchain-relevan/0.1.0"
 MAX_K = 100  # Relevan's max `size` per search.
@@ -86,6 +89,8 @@ class RelevanRetriever(BaseRetriever):
     """A ready ``relevan.AsyncClient``. Built on first use when not given."""
 
     _resolved_org_id: Optional[str] = PrivateAttr(default=None)
+    _owns_client: bool = PrivateAttr(default=False)
+    _owns_async_client: bool = PrivateAttr(default=False)
 
     @field_validator("k")
     @classmethod
@@ -104,6 +109,7 @@ class RelevanRetriever(BaseRetriever):
             from relevan import Client
 
             self.client = Client(api_key=self._key(), integration=INTEGRATION)
+            self._owns_client = True
         return self.client
 
     def _get_async_client(self) -> Any:
@@ -111,7 +117,40 @@ class RelevanRetriever(BaseRetriever):
             from relevan import AsyncClient
 
             self.async_client = AsyncClient(api_key=self._key(), integration=INTEGRATION)
+            self._owns_async_client = True
         return self.async_client
+
+    # ---------- cleanup ----------
+    #
+    # Only clients this retriever built are closed. A client you passed in
+    # stays yours to close.
+
+    def close(self) -> None:
+        """Close the HTTP connection of the sync client this retriever built."""
+        if self._owns_client and self.client is not None:
+            self.client.close()
+            self.client = None
+            self._owns_client = False
+
+    async def aclose(self) -> None:
+        """Close every client this retriever built, sync and async."""
+        if self._owns_async_client and self.async_client is not None:
+            await self.async_client.aclose()
+            self.async_client = None
+            self._owns_async_client = False
+        self.close()
+
+    def __enter__(self) -> "RelevanRetriever":
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        self.close()
+
+    async def __aenter__(self) -> "RelevanRetriever":
+        return self
+
+    async def __aexit__(self, *args: object) -> None:
+        await self.aclose()
 
     # ---------- org id ----------
 
@@ -202,3 +241,72 @@ class RelevanRetriever(BaseRetriever):
             org_id, self.index, query=query, **self._search_kwargs()
         )
         return self._to_documents(result, org_id)
+
+    # ---------- feedback (Relevan beta endpoint) ----------
+    #
+    # Each call goes to client.beta.send_feedback, which emits a
+    # relevan.RelevanBetaWarning: the endpoint's contract may change.
+    # org_id and index are read from the Document, so docs from any
+    # RelevanRetriever can be sent through this one's client.
+
+    def send_click(self, doc: Document, *, source: Optional[Source] = None) -> Any:
+        """Report that a user or agent opened this result."""
+        org, index, kwargs = fb.click_kwargs(doc, source=source)
+        return self._get_client().beta.send_feedback(org, index, **kwargs)
+
+    def send_judgment(
+        self, doc: Document, grade: int, *, source: Optional[Source] = None,
+        description: Optional[str] = None,
+    ) -> Any:
+        """Grade one result: 0 not useful, 1 a little useful, 2 very useful."""
+        org, index, kwargs = fb.judgment_kwargs(
+            doc, grade, source=source, description=description
+        )
+        return self._get_client().beta.send_feedback(org, index, **kwargs)
+
+    def send_conversion(
+        self, doc: Document, label: str, *, source: Optional[Source] = None
+    ) -> Any:
+        """Report a closing event on this result, for example ``"purchase"``."""
+        org, index, kwargs = fb.conversion_kwargs(doc, label, source=source)
+        return self._get_client().beta.send_feedback(org, index, **kwargs)
+
+    def send_search_judgment(
+        self, docs: Sequence[Document], grades: Union[Sequence[int], Mapping[str, int]],
+        *, grade: Optional[int] = None, source: Optional[Source] = None,
+        description: Optional[str] = None,
+    ) -> Any:
+        """Grade a whole search. Relevan accepts one per query; a second gets 409."""
+        org, index, kwargs = fb.search_judgment_kwargs(
+            docs, grades, grade=grade, source=source, description=description
+        )
+        return self._get_client().beta.send_feedback(org, index, **kwargs)
+
+    async def asend_click(self, doc: Document, *, source: Optional[Source] = None) -> Any:
+        org, index, kwargs = fb.click_kwargs(doc, source=source)
+        return await self._get_async_client().beta.send_feedback(org, index, **kwargs)
+
+    async def asend_judgment(
+        self, doc: Document, grade: int, *, source: Optional[Source] = None,
+        description: Optional[str] = None,
+    ) -> Any:
+        org, index, kwargs = fb.judgment_kwargs(
+            doc, grade, source=source, description=description
+        )
+        return await self._get_async_client().beta.send_feedback(org, index, **kwargs)
+
+    async def asend_conversion(
+        self, doc: Document, label: str, *, source: Optional[Source] = None
+    ) -> Any:
+        org, index, kwargs = fb.conversion_kwargs(doc, label, source=source)
+        return await self._get_async_client().beta.send_feedback(org, index, **kwargs)
+
+    async def asend_search_judgment(
+        self, docs: Sequence[Document], grades: Union[Sequence[int], Mapping[str, int]],
+        *, grade: Optional[int] = None, source: Optional[Source] = None,
+        description: Optional[str] = None,
+    ) -> Any:
+        org, index, kwargs = fb.search_judgment_kwargs(
+            docs, grades, grade=grade, source=source, description=description
+        )
+        return await self._get_async_client().beta.send_feedback(org, index, **kwargs)

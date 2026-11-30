@@ -8,10 +8,13 @@ version = "0.1.0"
 description = "LangChain retriever for Relevan search, with feedback built in."
 readme = "README.md"
 license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "Wisdom Omons" }]
 keywords = ["langchain", "relevan", "retriever", "search", "rag"]
 classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",

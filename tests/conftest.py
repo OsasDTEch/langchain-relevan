@@ -12,6 +12,16 @@ import pytest
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
+def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+    """Live tests run only when asked for with -m integration."""
+    if "integration" in (config.getoption("-m") or ""):
+        return
+    skip = pytest.mark.skip(reason="live test: run with  pytest -m integration")
+    for item in items:
+        if item.get_closest_marker("integration"):
+            item.add_marker(skip)
+
+
 _LOOPBACK = {"127.0.0.1", "::1", "localhost"}
 
 

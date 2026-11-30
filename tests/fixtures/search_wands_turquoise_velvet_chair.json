@@ -1,0 +1,108 @@
+{
+  "results": [
+    {
+      "id": "p284",
+      "score": 24.396889,
+      "document": {
+        "name": "adjustable 360 degree swivel velvet desk chair office chair with mid-back modern computer chair with arms for home office study room",
+        "category": "Furniture / Office Furniture / Office Chairs",
+        "features": "upholsterymaterial :  velvet ; weightcapacity: 250 ; mainwoodjoinerymethod :  cam bolt ; producttype :  executive chair ; backcolor :  pink ; backupholsterymaterial :  velvet ; upholsteryfillmaterial :  sponge ; backupholsterymaterialdetails :   ; seatcolor :  pink ; overallwidth-sidetoside: 23.2 ; castertype :  soft ; armrestadjustmenttype :  height ; maximumseatheight-floortoseat: 20.5 ; backconstruction :  solid wood ; framematerial :  iron ; dsprimaryproductstyle :  glam ; compatibleflooring :  tile ; backcolor :  green ; overallproductweight: 16.53 ; backmaterial :  upholstered ; producttype :  task chair ; dssecondaryproductstyle :  classic glam ; maximumoverallheight-toptobottom: 40.2 ; overalldepth-fronttoback: 22 ; seatmaterial :  upholstered ; backupholsteryfillmaterial :  foam ;",
+        "description": "office chair home office desk chairs computer chair velvet desk chair home office chairs adjustable",
+        "product_class": "Office Chairs"
+      },
+      "explanation": "Matched: \"chair\", \"chairs\", \"velvet\" in description (11.65), \"velvet\", \"chair\" in features (8.77), \"velvet\", \"chair\" in name (2.09), \"chairs\" in category (0.95), \"chairs\" in product_class (0.95). Total score: 24.397",
+      "matchedFields": [
+        "description",
+        "features",
+        "name",
+        "category",
+        "product_class"
+      ],
+      "matchedTerms": [
+        "chair",
+        "chairs",
+        "velvet"
+      ]
+    },
+    {
+      "id": "p1604",
+      "score": 23.897701,
+      "document": {
+        "name": "lenka 27 '' wide velvet wingback chair",
+        "category": "Furniture / Living Room Furniture / Chairs & Seating / Accent Chairs",
+        "features": "upholsterymaterial :  velvet ; levelofassembly :  partial assembly ; productcare :   ; waterrepellant :  no resiliency ; legcolor :  wood ; seatheight-floortoseat: 15.5 ; seatdepthsd :  shallow ( under 21 '' )  ; dssecondaryproductstyle :  mid-century modern ; overallheight-toptobottom: 28.5 ; overallwidth-sidetoside: 27 ; pattern :  solid color ; basestyle :  basic four leg ; design :  wingback chair ; seatdepth-fronttoback: 19.5 ; upholsterycolor :  blue ; framematerial :  manufactured wood ; overallproductweight: 17.0638 ; backfillmaterial :  foam ; dsprimaryproductstyle :  modern ; backtype :  tight back ; upholsterycolor :  turquoise ; seatconstruction :  mdf ; dswoodtone :  light wood ; upholsterycolor :  pink ; weightcapacity: 250 ; backheight-seattotopofback: 14 ; overalldepth-fron",
+        "description": "whether at home or in the workplace , the perfect chair will become the highlight of the living room , bedroom , dining room , and office , providing you with a comfortable seating experience . the splayed leg chair is made of rubberwood , strong and durable , with a strong bearing capacity . the seat is filled with thicker foam , so you can have excellent comfort even if you sit for a long time . ergonomically curved , the wide backrest allows you to lean on it to reduce back fatigue . the skin-friendly velvet seat cushion with high gloss and noble appearance will definitely attract attention",
+        "product_class": "Accent Chairs"
+      },
+      "explanation": "Matched: \"velvet\", \"chair\", \"turquoise\" in features (12.57), \"chair\", \"velvet\" in description (6.00), \"velvet\", \"chair\" in name (3.28), \"chairs\" in category (1.10), \"chairs\" in product_class (0.95). Total score: 23.898",
+      "matchedFields": [
+        "features",
+        "description",
+        "name",
+        "category",
+        "product_class"
+      ],
+      "matchedTerms": [
+        "velvet",
+        "chair",
+        "turquoise",
+        "chairs"
+      ]
+    },
+    {
+      "id": "p29651",
+      "score": 23.32129,
+      "document": {
+        "name": "everly quinn ally velvet office chair , gold chrome legs , gaslift seat",
+        "category": "Furniture / Office Furniture / Office Chairs",
+        "features": "productcare :  wipe clean with a dry cloth ; levelofassembly :  partial assembly ; backupholsteryfillmaterial :  foam ; overallwidth-sidetoside: 19.1 ; additionaltoolsrequirednotincluded :  all tools included ; framematerial :  chorme ; seatmaterial :  upholstered ; weightcapacity: 265 ; minimumseatheight-floortoseat: 19.1 ; seatupholsterymaterial :  velvet ; minimumoverallheight-toptobottom: 33.5 ; supplierintendedandapproveduse :  non residential use ; dsmetallic :  gold ; estimatedtimetosetup: 20 ; framecolor :  golden ; backconstruction :  fabric ; chairbackheight-seattotopofback: 14.4 ; upholsterymaterial :  velvet ; seatupholsteryfillmaterial :  foam ; basestandwidth-sidetoside: 18.5 ; overalldepth-fronttoback: 22.5 ; overallproductweight: 13.2 ; compatibleflooring :  carpet ; seatwi",
+        "description": "this is n't your typical office chair ! it has an ergonomic design , luxe velvet upholstery , and a golden chrome frame for some extra splashes of glam . this chair rests on five wheels for easy movement over carpet and hardwood floors . it comes in a chic turquoise hue for some contrast in your home office . the armless design and clean-cut silhouette round out this modern-inspired chair that 's also helpful for longer stretches behind your desk . the seat is height-adjustable with a 360\u00b0 swivel function to meet your needs .",
+        "product_class": "Office Chairs"
+      },
+      "explanation": "Matched: \"chair\", \"velvet\", \"turquoise\" in description (13.25), \"velvet\" in features (5.70), \"velvet\", \"chair\" in name (2.47), \"chairs\" in category (0.95), \"chairs\" in product_class (0.95). Total score: 23.321",
+      "matchedFields": [
+        "description",
+        "features",
+        "name",
+        "category",
+        "product_class"
+      ],
+      "matchedTerms": [
+        "chair",
+        "velvet",
+        "turquoise",
+        "chairs"
+      ]
+    }
+  ],
+  "searchContext": {
+    "queryUsed": "turquoise velvet chair",
+    "totalHits": 4524,
+    "matchedTerms": [
+      "chair",
+      "chairs",
+      "velvet",
+      "turquoise"
+    ],
+    "topContributingFields": [
+      "description",
+      "features",
+      "name",
+      "category",
+      "product_class"
+    ],
+    "titleField": "name",
+    "scoringSummary": "Highest retrieval score 24.397. Matched: \"chair\", \"chairs\", \"velvet\" in description (11.65), \"velvet\", \"chair\" in features (8.77), \"velvet\", \"chair\" in name (2.09), \"chairs\" in category (0.95), \"chairs\" in product_class (0.95). Total score: 24.397",
+    "suggestions": "All query terms contributed to at least one match. Fields searched: [category, description, features, name, product_class].",
+    "searchableFields": [
+      "category",
+      "description",
+      "features",
+      "name",
+      "product_class"
+    ],
+    "sessionId": "81a5dcc2-4ea0-47b7-a4bd-20f70dd90e5f",
+    "queryId": "Root=1-6b0dd7e1-6e1d940e05e14b6679a89e1c"
+  },
+  "took": 38
+}

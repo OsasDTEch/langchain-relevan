@@ -20,8 +20,8 @@ from langchain_core.documents import Document
 from langchain_core.retrievers import BaseRetriever
 from pydantic import ConfigDict, Field, PrivateAttr, SecretStr, field_validator
 
-from langchain_relevan import feedback as fb
-from langchain_relevan.feedback import Source
+from . import feedback as fb
+from .feedback import Source
 
 INTEGRATION = "langchain-relevan/0.1.0"
 MAX_K = 100  # Relevan's max `size` per search.

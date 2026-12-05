@@ -32,6 +32,11 @@ test = [
     "pytest>=8.3",
     "pytest-asyncio>=0.24",
 ]
+examples = [
+    "python-dotenv>=1.0",
+    "pandas>=2",
+    "jupyter>=1",
+]
 
 [project.urls]
 Repository = "https://github.com/OsasDTEch/langchain-relevan"
